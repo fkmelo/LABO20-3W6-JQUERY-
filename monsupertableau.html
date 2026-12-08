@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <!--  // A remettre pour faire Javascript <style type="text/css">
+    <style type="text/css">
         table {
             border-collapse: collapse;
         }
@@ -14,10 +14,7 @@
         tr {
             cursor: pointer;
         }
-    </style>   I18N – NE PAS OUBLIER (tu dois retirer bloc style parce que il est deja gere par l'api Datatable')-->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script type="text/javascript" src="https://cdn.datatables.net/2.3.8/js/dataTables.min.js"></script>
-    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.3.8/css/dataTables.dataTables.min.css">
+    </style>
 </head>
 
 <body>
@@ -506,138 +503,7 @@
         </tfoot>
     </table>
 
-<script>
-                  ///                                   -----JAVASCRIPT-----
-// let clickElements = [];
-// let elements = document.getElementsByTagName("tr");
-// let selectionText = document.getElementById("selection");
 
-// function refreshSelectionText(number) {
-
-//     let selectionText = document.getElementById("selection");
-
-//     if(number > 1){
-//         selectionText.innerText = count + " éléments sélectionnés";
-//     }
-//     else {
-//         selectionText.innerText = count + " élément sélectionné";
-//     }
-// }
-// function changeStyle(element, backgroundColor, fontWeight, border){
-
-//     if(backgroundColor !== null) // Au cas où un appel à la fonction aurait un paramètre null pour le backgroundColor
-//         element.style.backgroundColor = backgroundColor;
-//     if(fontWeight !== null) // idem mais pour fontWeight
-//         element.style.fontWeight = fontWeight;
-//     if(border !== null)
-//         element.style.border = border;
-// }
-
-
-// for(let i = 0;i<elements.length;i++){
-//     let element = elements[i];
-//     element.addEventListener("click", function(event){
-//         let target = this;
-//         let targetIndex = clickElements.indexOf(target);
-//         if(targetIndex === -1){
-//             changeStyle(target,"lightblue","900")
-//             clickElements.push(target);
-//             refreshSelectionText(clickElements.length);
-//         }
-//         else{
-//             changeStyle(target,"white","500")
-//             clickElements.splice(targetIndex,1);            
-//             refreshSelectionText(clickElements.length);
-//         }
-//     });
-
-//     element.addEventListener("mouseover", function (event){
-
-//         changeStyle(this, null, null, "1px solid #888");
-//     });
-//      element.addEventListener("mouseout", function (event){
-
-//         changeStyle(this, null, null, "");
-//     });
-// }
-
-                  ///                                   -----JQUERY-----
-/*
-function refreshSelectionText(count){
-        if(count > 1)
-            $("#selection").text(count + " éléments sélectionnés");
-        else 
-            $("#selection").text(count + " élément sélectionné");        
-    }
-        
-    function changeStyle(element, backgroundColor, fontWeight, border){
-        if(backgroundColor!== null){
-            $(element).css("background-color", backgroundColor);
-        }
-        if(fontWeight !== null){
-            $(element).css("font-weight", fontWeight);
-        }
-        if(border !== null){
-            $(element).css("border", border);
-        }
-    }
-
-    let clickElements = [];
-     
-    $("tr").on("click",function(){
-        let target = this;
-        let targetIndex = clickElements.indexOf(target);
-        if(targetIndex === -1){
-            changeStyle(target, "lightblue", "900", null);
-            clickElements.push(target);
-            refreshSelectionText(clickElements.length);
-        }
-        else{
-            changeStyle(target, "white", "500", null);
-            clickElements.splice(targetIndex,1);
-            refreshSelectionText(clickElements.length);
-        }
-    }).on("mouseover", function(){
-        changeStyle(this, null, null, "1px solid #888");
-    }).on("mouseout", function(){
-        changeStyle(this, null, null, "");       
-    });
-    */
-                                                    //   ------Librairie Datatable------   
-
-
-// La même fonction qu'avant : elle écrit le bon texte (pluriel ou singulier)
-function refreshSelectionText(count){
-    if(count > 1)
-        $("#selection").text(count+" éléments sélectionnés");
-    else
-        $("#selection").text(count+" élément sélectionné");
-}
-
-// On transforme le tableau avec DataTables, et on garde le résultat dans "table"
-let table = $('table').DataTable({
-    "language": {
-        "lengthMenu": "Affichage de _MENU_ enregistrements par page",
-        "zeroRecords": "Rien trouvé… Désolé! ",
-        "info": "Affichage de la page _PAGE_ de _PAGES_",
-        "infoEmpty": "Aucun enregistrement disponible ",
-        "infoFiltered": "(filtré à partir d’un maximum de _MAX_ enregistrement)" ,
-        "search":"Recherche: "
-    }
-});
-
-// On surveille les clics sur les lignes (tr) du corps du tableau (tbody)
-$('table tbody').on( 'click', 'tr', function () {
-
-    // "this" est la ligne cliquée.
-    // toggleClass : si la ligne n'a pas la classe "selected", on l'ajoute. Si elle l'a déjà, on la retire.
-    $(this).toggleClass('selected');
-
-    // On demande à DataTables combien de lignes ont la classe "selected", puis on affiche le nombre
-    refreshSelectionText(table.rows('.selected').data().length);
-} );
-
-</script>
 
 </body>
 
